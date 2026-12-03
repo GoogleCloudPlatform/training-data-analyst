@@ -66,7 +66,7 @@ See [TBD](this blog post) for details on what the Python code above is doing.
   ```
 
 ## Processing files routinely with Dataflow-Java
-This repo also contains [an example of how you can write a Apache Beam pipeline](./src/src/com/google/cloud/public_datasets/goes16/ListenPipeline.java) to create a subscription, monitor the topic, and do some processing of the files. The key code is:
+This repo also contains [an example of how you can write a Apache Beam pipeline](./src/com/google/cloud/public_datasets/goes16/ListenPipeline.java) to create a subscription, monitor the topic, and do some processing of the files. The key code is:
 ```
       .apply("ReadMessage", PubsubIO.readStrings().fromTopic(topic)) //
       .apply("ParseMessage", ParDo.of(new DoFn<String, String>() {
